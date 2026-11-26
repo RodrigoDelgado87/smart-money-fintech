@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Money | Dashboard Financeiro</title>
+
+  <!-- Link para o arquivo CSS gerado pelo Tailwind CLI -->
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+
+<body class="bg-smart-bg text-slate-900 font-poppins antialiased min-h-dvh flex flex-col lg:flex-row">
+
+  <!-- ====================================================================== -->
+  <!-- BARRA LATERAL (SIDEBAR) - IDENTIDADE VISUAL E MENU DE NAVEGAÇÃO        -->
+  <!-- ====================================================================== -->
+  <aside
+    aria-label="Menu lateral do sistema"
+    class="bg-smart-sidebar text-white w-full lg:w-64 lg:min-h-dvh lg:shrink-0 p-4 lg:p-5 flex flex-col shadow-xl z-10"
+  >
+    <!-- Controle invisível para abrir/fechar o menu no mobile (CSS puro, sem JS) -->
+    <input type="checkbox" id="menu-mobile" class="peer hidden">
+
+    <!-- Cabeçalho da Sidebar: Nome da Fintech + Botão Hambúrguer (apenas mobile) -->
+    <header class="flex items-center justify-between lg:justify-center lg:pt-4 lg:pb-8">
+      <a href="#" class="text-2xl font-bold tracking-wide text-white hover:text-smart-mint transition-colors duration-300">
+        Smart Money
+      </a>
+
+      <!-- Botão visível apenas em telas menores que 1024px (lg) -->
+      <label
+        for="menu-mobile"
+        aria-label="Abrir ou fechar menu de navegação"
+        class="lg:hidden p-2 rounded-lg bg-smart-teal hover:bg-smart-teal-hover transition-colors duration-200 cursor-pointer"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </label>
+    </header>
+
+    <!-- Área dos Menus: oculta no mobile até marcar o checkbox; sempre visível no desktop -->
+    <div class="hidden peer-checked:flex lg:flex flex-col flex-1 justify-between gap-8 pt-6 lg:pt-2">
+
+      <!-- Navegação Principal -->
+      <nav aria-label="Navegação principal">
+        <ul class="flex flex-col gap-3">
+          <!-- Item Ativo: Dashboard -->
+          <li>
+            <a
+              href="#"
+              aria-current="page"
+              class="flex items-center gap-3 px-4 py-3 rounded-xl bg-smart-mint text-white font-semibold shadow-md shadow-smart-mint/25 hover:bg-smart-mint-hover hover:translate-x-1 transition-all duration-300 active:scale-95"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="size-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+              </svg>
+              <span>Dashboard</span>
+            </a>
+          </li>
+
+          <!-- Item: Entradas -->
+          <li>
+            <a
+              href="#"
+              class="flex items-center gap-3 px-4 py-3 rounded-xl bg-smart-teal text-white font-semibold shadow-sm hover:bg-smart-teal-hover hover:shadow-md hover:translate-x-1 transition-all duration-300 active:scale-95"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="size-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>Entradas</span>
+            </a>
+          </li>
+
+          <!-- Item: Despesas -->
+          <li>
+            <a
+              href="#"
+              class="flex items-center gap-3 px-4 py-3 rounded-xl bg-smart-teal text-white font-semibold shadow-sm hover:bg-smart-teal-hover hover:shadow-md hover:translate-x-1 transition-all duration-300 active:scale-95"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="size-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
+              </svg>
+              <span>Despesas</span>
+            </a>
+          </li>
+
+          <!-- Item: Investimentos -->
+          <li>
+            <a
+              href="#"
+              class="flex items-center gap-3 px-4 py-3 rounded-xl bg-smart-teal text-white font-semibold shadow-sm hover:bg-smart-teal-hover hover:shadow-md hover:translate-x-1 transition-all duration-300 active:scale-95"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="size-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+              </svg>
+              <span>Investimentos</span>
+            </a>
+          </li>
+
+          <!-- Item: Planejamento -->
+          <li>
+            <a
+              href="#"
+              class="flex items-center gap-3 px-4 py-3 rounded-xl bg-smart-teal text-white font-semibold shadow-sm hover:bg-smart-teal-hover hover:shadow-md hover:translate-x-1 transition-all duration-300 active:scale-95"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="size-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              <span>Planejamento</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Rodapé da Sidebar: Configurações, Conta e Sair -->
+      <footer class="pt-4 border-t border-white/10">
+        <nav aria-label="Menu da conta">
+          <ul class="flex flex-col gap-3">
+            <!-- Item: Configurações -->
+            <li>
+              <a
+                href="#"
+                class="flex items-center gap-3 px-4 py-3 rounded-xl bg-smart-teal text-white font-semibold shadow-sm hover:bg-smart-teal-hover hover:shadow-md hover:translate-x-1 transition-all duration-300 active:scale-95"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="size-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <span>Configurações</span>
+              </a>
+            </li>
+
+            <!-- Item: Conta -->
+            <li>
+              <a
+                href="#"
+                class="flex items-center gap-3 px-4 py-3 rounded-xl bg-smart-teal text-white font-semibold shadow-sm hover:bg-smart-teal-hover hover:shadow-md hover:translate-x-1 transition-all duration-300 active:scale-95"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="size-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                </svg>
+                <span>Conta</span>
+              </a>
+            </li>
+
+            <!-- Item: Sair -->
+            <li class="pt-2 text-center">
+              <a
+                href="#"
+                class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-white/90 font-semibold hover:text-smart-mint hover:bg-white/5 transition-all duration-200"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                </svg>
+                <span>Sair</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </footer>
+    </div>
+  </aside>
+
+  <!-- ====================================================================== -->
+  <!-- CONTEÚDO PRINCIPAL DO DASHBOARD                                        -->
+  <!-- ====================================================================== -->
+  <main class="flex-1 w-full px-4 py-6 sm:px-8 lg:px-12 lg:py-8">
+    <div class="max-w-5xl mx-auto">
+
+      <!-- ================================================================== -->
+      <!-- CABEÇALHO: SAUDAÇÃO, SALDO DO MÊS E FILTRO DE PERÍODO              -->
+      <!-- ================================================================== -->
+      <header class="text-center mb-10">
+        <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-6">
+          Bom dia Rodrigo Delgado!
+        </h1>
+
+        <!-- Bloco de Destaque do Saldo Mensal -->
+        <div class="inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 bg-white/80 border border-smart-card-border px-6 py-3 rounded-2xl shadow-sm mb-5">
+          <span class="text-xl sm:text-2xl font-normal text-slate-800">Saldo mês:</span>
+          <strong class="text-2xl sm:text-3xl font-semibold text-smart-balance">
+            R$5.500,00
+          </strong>
+          <!-- Indicador positivo (triângulo verde) -->
+          <span
+            title="Saldo positivo"
+            aria-label="Saldo positivo"
+            class="text-smart-mint text-xl sm:text-2xl leading-none"
+          >
+            &#9650;
+          </span>
+        </div>
+
+        <!-- Formulário de Filtro por Período -->
+        <form
+          action="#"
+          method="get"
+          class="flex flex-col sm:flex-row items-center justify-center gap-3"
+        >
+          <label for="periodo" class="sr-only">Período do extrato</label>
+          <input
+            type="text"
+            id="periodo"
+            name="periodo"
+            value="De: 01/08/2026 à 31/08/2026"
+            class="w-full sm:w-72 px-4 py-2 text-center text-sm sm:text-base bg-white border border-slate-400 rounded-lg shadow-xs focus:outline-none focus:ring-2 focus:ring-smart-mint focus:border-smart-teal transition-all duration-200"
+          >
+          <button
+            type="submit"
+            class="w-full sm:w-auto px-6 py-2 bg-smart-teal text-white font-medium rounded-lg shadow-md hover:bg-smart-teal-hover hover:shadow-lg hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer"
+          >
+            Filtrar
+          </button>
+        </form>
+      </header>
+
+      <!-- ================================================================== -->
+      <!-- SEÇÃO DOS CARDS DE RESUMO FINANCEIRO (ENTRADAS, SAÍDAS, INVEST.)   -->
+      <!-- ================================================================== -->
+      <section aria-labelledby="titulo-resumo-financeiro" class="mb-10">
+        <!-- Título semântico acessível para leitores de tela -->
+        <h2 id="titulo-resumo-financeiro" class="sr-only">Resumo financeiro do mês</h2>
+
+        <!-- Grid Responsivo: 1 coluna mobile | 2 colunas tablet | 3 colunas desktop -->
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 items-stretch">
+
+          <!-- CARD 1: ENTRADAS -->
+          <article class="flex flex-col">
+            <h3 class="text-xl sm:text-2xl font-normal text-slate-900 text-center mb-2">
+              Entradas:
+            </h3>
+
+            <div class="bg-smart-card border border-smart-card-border rounded-2xl p-6 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex-1 flex flex-col justify-center">
+              <ul class="space-y-2 text-sm sm:text-base text-slate-800">
+                <li class="flex justify-between items-center border-b border-smart-card-border/60 pb-1.5">
+                  <span>Salário:</span>
+                  <strong class="font-semibold text-smart-positive">R$10.000,00</strong>
+                </li>
+                <li class="flex justify-between items-center border-b border-smart-card-border/60 pb-1.5">
+                  <span>Extras:</span>
+                  <strong class="font-semibold text-smart-positive">R$1.500,00</strong>
+                </li>
+                <li class="flex justify-between items-center border-b border-smart-card-border/60 pb-1.5">
+                  <span>Rendimentos:</span>
+                  <strong class="font-semibold text-smart-positive">R$ 500,00</strong>
+                </li>
+                <li class="flex justify-between items-center pt-0.5">
+                  <span>Comissões:</span>
+                  <strong class="font-semibold text-smart-positive">R$ 0,00</strong>
+                </li>
+              </ul>
+            </div>
+
+            <p class="text-center text-xl sm:text-2xl mt-3 text-slate-900">
+              Total: <strong class="font-semibold text-smart-positive">R$12.000,00</strong>
+            </p>
+          </article>
+
+          <!-- CARD 2: SAÍDAS -->
+          <article class="flex flex-col">
+            <h3 class="text-xl sm:text-2xl font-normal text-slate-900 text-center mb-2">
+              Saídas:
+            </h3>
+
+            <div class="bg-smart-card border border-smart-card-border rounded-2xl p-6 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex-1 flex flex-col justify-center">
+              <ul class="space-y-2 text-sm sm:text-base text-slate-800">
+                <li class="flex justify-between items-center border-b border-smart-card-border/60 pb-1.5">
+                  <span>Alimentação:</span>
+                  <strong class="font-semibold text-smart-negative">R$3.500,00</strong>
+                </li>
+                <li class="flex justify-between items-center border-b border-smart-card-border/60 pb-1.5">
+                  <span>Moradia:</span>
+                  <strong class="font-semibold text-smart-negative">R$2.000,00</strong>
+                </li>
+                <li class="flex justify-between items-center border-b border-smart-card-border/60 pb-1.5">
+                  <span>Transporte:</span>
+                  <strong class="font-semibold text-smart-negative">R$ 500,00</strong>
+                </li>
+                <li class="flex justify-between items-center pt-0.5">
+                  <span>Lazer:</span>
+                  <strong class="font-semibold text-smart-negative">R$ 500,00</strong>
+                </li>
+              </ul>
+            </div>
+
+            <p class="text-center text-xl sm:text-2xl mt-3 text-slate-900">
+              Total: <strong class="font-semibold text-smart-negative">R$6.500,00</strong>
+            </p>
+          </article>
+
+          <!-- CARD 3: INVESTIMENTOS -->
+          <article class="flex flex-col md:col-span-2 xl:col-span-1">
+            <h3 class="text-xl sm:text-2xl font-normal text-slate-900 text-center mb-2">
+              Investimentos:
+            </h3>
+
+            <div class="bg-smart-card border border-smart-card-border rounded-2xl p-6 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex-1 flex items-center justify-center min-h-40">
+              <p class="text-xl sm:text-2xl text-slate-900 text-center">
+                Total: <strong class="font-semibold text-smart-positive">R$53.000,00</strong>
+              </p>
+            </div>
+
+            <!-- Espaçador no desktop para alinhar visualmente a altura com os outros cards -->
+            <div class="hidden xl:block h-11" aria-hidden="true"></div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- Linha divisória entre os cards e a tabela de despesas -->
+      <hr class="border-t border-slate-400/70 my-8">
+
+      <!-- ================================================================== -->
+      <!-- SEÇÃO DA TABELA: DESPESAS RECENTES                                 -->
+      <!-- ================================================================== -->
+      <section aria-labelledby="titulo-despesas-recentes" class="mb-6">
+        <h2 id="titulo-despesas-recentes" class="text-lg sm:text-xl font-medium text-slate-900 text-center mb-4">
+          Despesas recentes
+        </h2>
+
+        <!-- Container do card da tabela com scroll horizontal seguro no mobile -->
+        <div class="max-w-3xl mx-auto bg-smart-card border border-smart-card-border rounded-2xl p-4 sm:p-6 shadow-md hover:shadow-lg transition-shadow duration-300">
+          <div class="overflow-x-auto rounded-lg">
+            <table class="w-full min-w-[480px] border-collapse text-sm sm:text-base">
+              <!-- Cabeçalho da Tabela -->
+              <thead>
+                <tr class="text-slate-900 border-b-2 border-slate-500/50">
+                  <th scope="col" class="py-2.5 px-4 text-center font-semibold">Valor</th>
+                  <th scope="col" class="py-2.5 px-4 text-center font-semibold">Data</th>
+                  <th scope="col" class="py-2.5 px-4 text-left font-semibold">Descrição</th>
+                </tr>
+              </thead>
+
+              <!-- Corpo da Tabela -->
+              <tbody class="divide-y divide-slate-500/40 bg-smart-card/50">
+                <tr class="hover:bg-white/60 transition-colors duration-200">
+                  <td class="py-2.5 px-4 text-center font-semibold text-smart-negative border-x border-slate-500/40">
+                    R$300,00
+                  </td>
+                  <td class="py-2.5 px-4 text-center text-slate-800 border-r border-slate-500/40">
+                    <time datetime="2026-08-28">28/08/2026</time>
+                  </td>
+                  <td class="py-2.5 px-4 text-left text-slate-900 border-r border-slate-500/40">
+                    Compras mercado
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-white/60 transition-colors duration-200">
+                  <td class="py-2.5 px-4 text-center font-semibold text-smart-negative border-x border-slate-500/40">
+                    R$50,00
+                  </td>
+                  <td class="py-2.5 px-4 text-center text-slate-800 border-r border-slate-500/40">
+                    <time datetime="2026-08-27">27/08/2026</time>
+                  </td>
+                  <td class="py-2.5 px-4 text-left text-slate-900 border-r border-slate-500/40">
+                    Almoço
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-white/60 transition-colors duration-200">
+                  <td class="py-2.5 px-4 text-center font-semibold text-smart-negative border-x border-slate-500/40">
+                    R$80,00
+                  </td>
+                  <td class="py-2.5 px-4 text-center text-slate-800 border-r border-slate-500/40">
+                    <time datetime="2026-08-25">25/08/2026</time>
+                  </td>
+                  <td class="py-2.5 px-4 text-left text-slate-900 border-r border-slate-500/40">
+                    Pizza com os amigos
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-white/60 transition-colors duration-200">
+                  <td class="py-2.5 px-4 text-center font-semibold text-smart-negative border-x border-slate-500/40">
+                    R$100,00
+                  </td>
+                  <td class="py-2.5 px-4 text-center text-slate-800 border-r border-slate-500/40">
+                    <time datetime="2026-08-25">25/08/2026</time>
+                  </td>
+                  <td class="py-2.5 px-4 text-left text-slate-900 border-r border-slate-500/40">
+                    Abastecimento carro
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-white/60 transition-colors duration-200">
+                  <td class="py-2.5 px-4 text-center font-semibold text-smart-negative border-x border-slate-500/40">
+                    R$70,00
+                  </td>
+                  <td class="py-2.5 px-4 text-center text-slate-800 border-r border-slate-500/40">
+                    <time datetime="2026-08-10">10/08/2026</time>
+                  </td>
+                  <td class="py-2.5 px-4 text-left text-slate-900 border-r border-slate-500/40">
+                    Lavajato
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-white/60 transition-colors duration-200 border-b border-slate-500/40">
+                  <td class="py-2.5 px-4 text-center font-semibold text-smart-negative border-x border-slate-500/40">
+                    R$150,00
+                  </td>
+                  <td class="py-2.5 px-4 text-center text-slate-800 border-r border-slate-500/40">
+                    <time datetime="2026-08-10">10/08/2026</time>
+                  </td>
+                  <td class="py-2.5 px-4 text-left text-slate-900 border-r border-slate-500/40">
+                    Jogo Steam
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+</body>
+
+</html>

@@ -1,0 +1,29 @@
+/* Importação do Tailwind CSS */
+@import "tailwindcss";
+
+/* Importação da fonte Poppins (Google Fonts) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+
+/* Configuração de variáveis personalizadas do tema (Paleta Smart Money) */
+@theme {
+  /* Tipografia padrão */
+  --font-poppins: "Poppins", sans-serif;
+
+  /* Cores da Barra Lateral (Sidebar) e Botões */
+  --color-smart-sidebar: #042926;
+  --color-smart-teal: #11756D;
+  --color-smart-teal-hover: #178F85;
+  --color-smart-mint: #24C88B;
+  --color-smart-mint-hover: #1FB37B;
+
+  /* Cores de Fundo e Cards */
+  --color-smart-bg: #F0FDF7;
+  --color-smart-card: #E0EAE4;
+  --color-smart-card-border: #C7D8CE;
+
+  /* Cores Semânticas Financeiras */
+  --color-smart-balance: #3AA678;
+  --color-smart-positive: #136B64;
+  --color-smart-negative: #C8232C;
+}
